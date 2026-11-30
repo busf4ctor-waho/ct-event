@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f9">
+    <title>OpenRouter Model Comparison</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <p class="eyebrow">OPENROUTER PLAYGROUND</p>
+        <h1>Compare model responses</h1>
+        <p class="intro">Send one prompt to three models at once and compare what they say.</p>
+      </header>
+
+      <form id="prompt-form" class="prompt-form">
+        <label for="prompt">Your prompt</label>
+        <textarea id="prompt" name="prompt" maxlength="4000" rows="5"
+          placeholder="Ask a question, give an instruction, or paste a problem to solve…" required></textarea>
+        <div class="form-footer">
+          <span id="char-count" class="char-count">0 / 4000</span>
+          <button id="submit-button" type="submit">
+            <span class="button-label">Compare responses</span>
+            <span class="button-spinner" aria-hidden="true"></span>
+          </button>
+        </div>
+      </form>
+
+      <section id="results-section" class="results-section" aria-live="polite" hidden>
+        <div class="results-heading">
+          <div>
+            <p class="eyebrow">SIDE BY SIDE</p>
+            <h2>Model responses</h2>
+          </div>
+          <p id="results-status" class="results-status"></p>
+        </div>
+        <div id="results" class="results-grid"></div>
+      </section>
+      <p id="error-message" class="error-message" role="alert" hidden></p>
+      <footer>Models: GPT-4.1 Mini · Claude Sonnet 4 · Gemini 2.5 Flash</footer>
+    </main>
+  </body>
+</html>
